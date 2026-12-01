@@ -63,7 +63,113 @@ stu.sex = '男'</code></pre></div><h3 id="静态方法和类方法">静态方法
         """计算面积"""
         p = self.perimeter() / 2
         return (p * (p - self.a) * (p - self.b) * (p - self.c)) ** 0.5</code></pre></div><p>上面的代码使用<code>staticmethod</code>装饰器声明了<code>is_valid</code>方法是<code>Triangle</code>类的静态方法，如果要声明类方法，可以使用<code>classmethod</code>装饰器（如上面的代码15~18行所示）。可以直接使用<code>类名.方法名</code>的方式来调用静态方法和类方法，二者的区别在于，类方法的第一个参数是类对象本身，而静态方法则没有这个参数。简单的总结一下，<strong>对象方法、类方法、静态方法都可以通过“类名.方法名”的方式来调用，区别在于方法的第一个参数到底是普通对象还是类对象，还是没有接受消息的对象</strong>。静态方法通常也可以直接写成一个独立的函数，因为它并没有跟特定的对象绑定。</p>
-<p>这里做一个补充说明，我们可以给上面计算三角形周长和面积的方法添加一个<code>property</code>装饰器（Python 内置类型），这样三角形类的<code>perimeter</code>和<code>area</code>就变成了两个属性，不再通过调用方法的方式来访问，而是用对象访问属性的方式直接获得，修改后的代码如下所示。</p>
+<p>为了更清楚地区分三种方法，可以从三个问题入手：这个方法需要访问某个对象的数据吗？需要访问类本身的数据吗？还是只需要根据传入的参数完成一项与这个类相关的操作？三种方法的对比如下：</p>
+<table>
+<thead>
+<tr>
+<th>方法类型</th>
+<th>装饰器</th>
+<th>第一个参数</th>
+<th>可以直接访问的数据</th>
+<th>适合处理的任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实例方法（对象方法）</td>
+<td>不使用装饰器</td>
+<td><code>self</code>，当前对象</td>
+<td>当前对象的实例属性，也可以访问类属性</td>
+<td>描述某个对象的行为</td>
+</tr>
+<tr>
+<td>类方法</td>
+<td><code>@classmethod</code></td>
+<td><code>cls</code>，当前类</td>
+<td>类属性，也可以通过类创建或处理对象</td>
+<td>描述整个类的行为</td>
+</tr>
+<tr>
+<td>静态方法</td>
+<td><code>@staticmethod</code></td>
+<td>没有自动传入的参数</td>
+<td>不能自动访问实例或类的数据</td>
+<td>与类主题相关的独立工具操作</td>
+</tr>
+</tbody></table>
+<p>下面的<code>Student</code>类分别定义了一个实例方法、一个类方法和一个静态方法：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">class Student:
+    """学生"""
+
+    school = 'Python学校'
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def introduce(self):
+        """实例方法：介绍当前学生"""
+        print(f'我叫{self.name}，今年{self.age}岁。')
+
+    @classmethod
+    def change_school(cls, school):
+        """类方法：修改所有学生所属的学校"""
+        cls.school = school
+
+    @staticmethod
+    def is_adult(age):
+        """静态方法：判断年龄是否达到成年标准"""
+        return age &gt;= 18
+
+
+student = Student('林小明', 20)
+
+student.introduce()
+Student.change_school('Python编程学校')
+print(student.school)
+print(Student.is_adult(student.age))
+print(Student.is_adult(16))</code></pre></div><p>运行结果：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">我叫林小明，今年20岁。
+Python编程学校
+True
+False</code></pre></div><p><code>introduce</code>是实例方法，调用时会自动把<code>student</code>传给第一个参数<code>self</code>，所以方法中可以访问当前学生的<code>name</code>和<code>age</code>。<code>change_school</code>是类方法，调用时会自动把<code>Student</code>类传给第一个参数<code>cls</code>，所以它修改的是类属性<code>school</code>。<code>is_adult</code>是静态方法，调用时不会自动传入对象或类，年龄必须作为普通参数明确传入。</p>
+<p>通常应优先选择能够表达方法归属的写法：处理某个对象时使用<code>对象.实例方法()</code>，处理整个类时使用<code>类名.类方法()</code>，独立工具操作使用<code>类名.静态方法()</code>。通过类调用实例方法时，需要明确传入实例，例如<code>Student.introduce(student)</code>；通过对象调用实例方法时，Python 会自动传入<code>self</code>。选择方法类型时，要看方法需要使用实例数据、类数据，还是只处理传入的普通参数。</p>
+<h4 id="属性装饰器-property">属性装饰器`@property`</h4><p><code>@property</code>也值得和前面的写法一起学习。<code>@</code>开头的这些写法称为<strong>装饰器</strong>。<code>@property</code>用于把一个实例方法包装成属性，让我们能够通过<code>对象.属性名</code>读取它的返回值。被装饰的方法仍然用<code>self</code>访问当前对象的数据。</p>
+<p>比如，三角形的周长和面积都可以根据边长计算出来。我们可以把它们设计为<strong>计算属性</strong>，读取<code>t.perimeter</code>和<code>t.area</code>时，Python 会执行对应的方法并返回计算结果。</p>
+<table>
+<thead>
+<tr>
+<th>比较项目</th>
+<th>普通实例方法</th>
+<th>使用<code>@property</code>的属性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>定义方式</td>
+<td>直接使用<code>def</code>定义</td>
+<td>在<code>def</code>上方添加<code>@property</code></td>
+</tr>
+<tr>
+<td>第一个参数</td>
+<td><code>self</code></td>
+<td><code>self</code></td>
+</tr>
+<tr>
+<td>使用方式</td>
+<td><code>t.perimeter()</code></td>
+<td><code>t.perimeter</code></td>
+</tr>
+<tr>
+<td>获取结果</td>
+<td>调用方法，获得返回值</td>
+<td>读取属性，获得返回值</td>
+</tr>
+<tr>
+<td>常见用途</td>
+<td>学习、介绍等行为操作</td>
+<td>周长、面积等可以计算得到的数据</td>
+</tr>
+</tbody></table>
+<p>下面在前面的三角形类中为<code>perimeter</code>和<code>area</code>添加<code>@property</code>。请注意，<code>area</code>方法内部读取周长时也要使用<code>self.perimeter</code>。</p>
 <div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">class Triangle(object):
     """三角形"""
 
@@ -92,53 +198,210 @@ stu.sex = '男'</code></pre></div><h3 id="静态方法和类方法">静态方法
 
 t = Triangle(3, 4, 5)
 print(f'周长: {t.perimeter}')
-print(f'面积: {t.area}')</code></pre></div><h3 id="继承和多态">继承和多态</h3><p>面向对象的编程语言支持在已有类的基础上创建新类，从而减少重复代码的编写。提供继承信息的类叫做父类（超类、基类），得到继承信息的类叫做子类（派生类、衍生类）。例如，我们定义一个学生类和一个老师类，我们会发现他们有大量的重复代码，而这些重复代码都是老师和学生作为人的公共属性和行为，所以在这种情况下，我们应该先定义人类，再通过继承，从人类派生出老师类和学生类，代码如下所示。</p>
+print(f'面积: {t.area}')</code></pre></div><p>运行结果：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">周长: 12
+面积: 6.0</code></pre></div><p>读取<code>t.perimeter</code>时会执行对应的计算，每次读取都根据当前边长得到结果。因此，被<code>@property</code>装饰的方法需要通过<code>return</code>返回数据。这里的<code>perimeter</code>和<code>area</code>只定义了读取操作，属于<strong>只读属性</strong>，直接执行<code>t.area = 10</code>会引发<code>AttributeError</code>。</p>
+<blockquote>
+<p><strong>提示</strong>：使用<code>@property</code>时，读取属性的写法是<code>t.area</code>。写成<code>t.area()</code>会先得到面积数值，再尝试调用这个数值，从而引发<code>TypeError</code>。这类属性适合表达可以计算得到的数据；需要额外传入课程名等操作参数时，可以使用普通实例方法。</p>
+</blockquote>
+<h4 id="getter和setter-封装属性的读写">getter和setter：封装属性的读写</h4><p>前面的三角形案例只定义了属性的读取操作。如果还希望通过属性赋值来修改对象内部的数据，就可以给属性添加<strong>setter</strong>，根据需要在保存数据前进行检查。</p>
+<ul>
+<li>**getter（读取方法）**负责返回属性值，使用<code>@property</code>定义。执行<code>person.name</code>或<code>person.age</code>时，Python 会自动调用对应的getter。</li>
+<li>**setter（设置方法）**负责接收并保存新值，使用<code>@属性名.setter</code>定义。执行<code>person.name = &#39;林小华&#39;</code>或<code>person.age = 21</code>时，Python 会自动调用对应的setter，将赋值号右边的值传给第二个参数。</li>
+</ul>
+<p>下面定义一个<code>Person</code>类，用私有属性<code>__name</code>和<code>__age</code>保存姓名和年龄，对外提供<code>name</code>和<code>age</code>两个可读写的属性。</p>
+<blockquote>
+<p><strong>要求</strong>：支持读取和修改姓名、年龄。修改年龄时检查新值，如果年龄为负数，抛出<code>ValueError</code>，并保留原来的年龄。</p>
+</blockquote>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">class Person(object):
+    """人类"""
+
+    def __init__(self, name, age):
+        """初始化方法"""
+        self.__name = name  # 私有属性
+        self.__age = age  # 私有属性
+
+    @property
+    def name(self):
+        """获取姓名"""
+        return self.__name
+
+    @name.setter
+    def name(self, name):
+        """设置姓名"""
+        self.__name = name
+
+    @property
+    def age(self):
+        """获取年龄"""
+        return self.__age
+
+    @age.setter
+    def age(self, age):
+        """设置年龄"""
+        if age &lt; 0:
+            raise ValueError("年龄不能为负数")
+        self.__age = age
+
+
+person = Person('林小明', 20)
+print(f'原来的姓名：{person.name}')
+print(f'原来的年龄：{person.age}')
+
+person.name = '林小华'
+person.age = 21
+print(f'修改后的姓名：{person.name}')
+print(f'修改后的年龄：{person.age}')
+
+try:
+    person.age = -1
+except ValueError as error:
+    print(f'修改失败：{error}')
+
+print(f'当前年龄：{person.age}')</code></pre></div><p>运行结果：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">原来的姓名：林小明
+原来的年龄：20
+修改后的姓名：林小华
+修改后的年龄：21
+修改失败：年龄不能为负数
+当前年龄：21</code></pre></div><p>大家可以按照下面的顺序理解属性读写的执行过程。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>自动执行的方法</th>
+<th>执行效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Person(&#39;林小明&#39;, 20)</code></td>
+<td><code>__init__</code>初始化方法</td>
+<td>直接给<code>self.__name</code>和<code>self.__age</code>赋初始值</td>
+</tr>
+<tr>
+<td><code>person.name</code></td>
+<td><code>@property</code>修饰的<code>name</code>方法，即姓名的getter</td>
+<td>返回<code>self.__name</code></td>
+</tr>
+<tr>
+<td><code>person.name = &#39;林小华&#39;</code></td>
+<td><code>@name.setter</code>修饰的<code>name</code>方法，即姓名的setter</td>
+<td>将<code>&#39;林小华&#39;</code>传给参数<code>name</code>，保存到<code>self.__name</code></td>
+</tr>
+<tr>
+<td><code>person.age</code></td>
+<td><code>@property</code>修饰的<code>age</code>方法，即年龄的getter</td>
+<td>返回<code>self.__age</code></td>
+</tr>
+<tr>
+<td><code>person.age = 21</code></td>
+<td><code>@age.setter</code>修饰的<code>age</code>方法，即年龄的setter</td>
+<td>将<code>21</code>传给参数<code>age</code>，检查后保存到<code>self.__age</code></td>
+</tr>
+<tr>
+<td><code>person.age = -1</code></td>
+<td>年龄的setter</td>
+<td>抛出异常，保留原来的年龄</td>
+</tr>
+</tbody></table>
+<p>这里的<code>name</code>和<code>age</code>是对外提供的属性接口，<code>__name</code>和<code>__age</code>是类内部保存数据的私有属性。使用者通过公开属性读写数据，类内部负责获取、检查和保存，这就体现了<strong>封装</strong>。姓名的setter直接保存传入的姓名，年龄的setter在保存前增加了检查，我们可以根据业务需要为属性设置相应的处理逻辑。</p>
+<p>代码中的两组方法分别使用相同的名字。先用<code>@property</code>定义<code>name</code>的getter，再用<code>@name.setter</code>定义同名的setter，<code>age</code>也采用相同的写法。读取<code>person.age</code>时执行getter，赋值<code>person.age = 21</code>时执行setter，Python 会根据操作自动选择对应的方法。</p>
+<blockquote>
+<p><strong>注意</strong>：getter和setter内部要访问用于存储数据的私有属性。例如，年龄的getter返回<code>self.__age</code>，setter写入<code>self.__age = age</code>。如果在getter中读取<code>self.age</code>，或者在setter中执行<code>self.age = age</code>，会反复触发自身，最终引发<code>RecursionError</code>。</p>
+</blockquote>
+<p>本例的初始化方法直接给<code>self.__age</code>赋值，创建对象时会直接保存传入的年龄，年龄检查发生在<code>person.age = 新值</code>时。如果还希望创建对象时也检查年龄，可以把初始化方法中的<code>self.__age = age</code>改成<code>self.age = age</code>，这样就会通过setter完成检查和保存。</p>
+<p>只需要允许读取时，可以只定义getter；需要允许修改时，再添加setter。<code>@property</code>既可以用于前面的计算属性，也可以配合setter为内部数据提供受控的访问接口。</p>
+<h3 id="继承和多态">继承和多态</h3><p>面向对象的编程语言支持在已有类的基础上创建新类，从而减少重复代码的编写。提供继承信息的类叫做父类（超类、基类），得到继承信息的类叫做子类（派生类、衍生类）。例如，我们定义一个学生类和一个老师类，会发现他们有一些共同的属性和行为。我们可以先定义一个<code>Person</code>类，再通过继承从<code>Person</code>派生出<code>Student</code>类和<code>Teacher</code>类，把共同的姓名属性和自我介绍方法放在父类中。</p>
 <div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">class Person:
     """人"""
 
-    def __init__(self, name, age):
+    def __init__(self, name):
         self.name = name
-        self.age = age
-    
-    def eat(self):
-        print(f'{self.name}正在吃饭.')
-    
-    def sleep(self):
-        print(f'{self.name}正在睡觉.')
+
+    def introduce(self):
+        print(f'大家好，我叫{self.name}。')
 
 
 class Student(Person):
     """学生"""
-    
-    def __init__(self, name, age):
-        super().__init__(name, age)
-    
-    def study(self, course_name):
-        print(f'{self.name}正在学习{course_name}.')
+
+    def __init__(self, name, class_name):
+        super().__init__(name)
+        self.class_name = class_name
+
+    def introduce(self):
+        super().introduce()
+        print(f'我在{self.class_name}学习。')
 
 
 class Teacher(Person):
     """老师"""
 
-    def __init__(self, name, age, title):
-        super().__init__(name, age)
-        self.title = title
-    
-    def teach(self, course_name):
-        print(f'{self.name}{self.title}正在讲授{course_name}.')
+    def __init__(self, name, course_name):
+        super().__init__(name)
+        self.course_name = course_name
+
+    def introduce(self):
+        super().introduce()
+        print(f'我负责讲授{self.course_name}。')
 
 
+student = Student('林小明', '计算机一班')
+teacher = Teacher('陈老师', 'Python程序设计')
 
-stu1 = Student('白元芳', 21)
-stu2 = Student('狄仁杰', 22)
-tea1 = Teacher('武则天', 35, '副教授')
-stu1.eat()
-stu2.sleep()
-tea1.eat()
-stu1.study('Python程序设计')
-tea1.teach('Python程序设计')
-stu2.study('数据科学导论')</code></pre></div><p>继承的语法是在定义类的时候，在类名后的圆括号中指定当前类的父类。如果定义一个类的时候没有指定它的父类是谁，那么默认的父类是<code>object</code>类。<code>object</code>类是 Python 中的顶级类，这也就意味着所有的类都是它的子类，要么直接继承它，要么间接继承它。Python 语言允许多重继承，也就是说一个类可以有一个或多个父类，关于多重继承的问题我们在后面会有更为详细的讨论。在子类的初始化方法中，我们可以通过<code>super().__init__()</code>来调用父类初始化方法，<code>super</code>函数是 Python 内置函数中专门为获取当前对象的父类对象而设计的。从上面的代码可以看出，子类除了可以通过继承得到父类提供的属性和方法外，还可以定义自己特有的属性和方法，所以子类比父类拥有的更多的能力。在实际开发中，我们经常会用子类对象去替换掉一个父类对象，这是面向对象编程中一个常见的行为，也叫做“里氏替换原则”（Liskov Substitution Principle）。</p>
-<p>子类继承父类的方法后，还可以对方法进行重写（重新实现该方法），不同的子类可以对父类的同一个方法给出不同的实现版本，这样的方法在程序运行时就会表现出多态行为（调用相同的方法，做了不同的事情）。多态是面向对象编程中最精髓的部分，当然也是对初学者来说最难以理解和灵活运用的部分，我们会在下一个章节用专门的例子来讲解这个知识点。</p>
+student.introduce()
+teacher.introduce()</code></pre></div><p>运行结果：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">大家好，我叫林小明。
+我在计算机一班学习。
+大家好，我叫陈老师。
+我负责讲授Python程序设计。</code></pre></div><p>上面的<code>Student</code>和<code>Teacher</code>都继承自<code>Person</code>，因此它们可以使用父类的<code>name</code>属性和<code>introduce</code>方法。子类还可以定义自己特有的属性和方法，例如学生的<code>class_name</code>和老师的<code>course_name</code>。子类的初始化方法中使用<code>super().__init__(name)</code>调用父类的初始化方法，避免重复编写姓名属性的初始化代码。</p>
+<p>子类继承父类的方法后，还可以重新编写这个方法，这称为<strong>方法重写</strong>。例如，<code>Student</code>和<code>Teacher</code>都定义了自己的<code>introduce</code>方法，方法名与父类相同，因此调用子类对象的<code>introduce</code>方法时，会执行子类中的实现。这里子类又通过<code>super().introduce()</code>调用父类的同名方法，在保留父类介绍姓名的功能后，再补充各自特有的信息。若子类完全不需要父类原有的处理，也可以直接在重写的方法中编写新的实现，不调用<code>super()</code>。</p>
+<p>在实际开发中，我们经常会用子类对象去替换父类对象，子类应该能够完成父类所承诺的行为，这一原则也叫做“里氏替换原则”（Liskov Substitution Principle）。重写方法时，通常应保留父类方法的用途，并提供兼容的参数，避免调用者换成子类对象后无法正常使用。</p>
+<p>我们再把两个对象放进同一个列表中，使用同一段代码调用它们的<code>introduce</code>方法：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">people = [student, teacher]
+
+for person in people:
+    person.introduce()</code></pre></div><p>运行结果：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">大家好，我叫林小明。
+我在计算机一班学习。
+大家好，我叫陈老师。
+我负责讲授Python程序设计。</code></pre></div><p>这里循环中的变量<code>person</code>先后引用了学生对象和老师对象。虽然每次调用的都是<code>person.introduce()</code>，Python 会根据当前对象所属的类，执行对应的<code>Student.introduce</code>或<code>Teacher.introduce</code>。<strong>同一个方法调用在不同对象上表现出不同的行为</strong>，这就是多态。多态让处理对象的代码可以面向共同的父类接口编写，而不必为每一种具体对象重复写一套调用逻辑。</p>
 <p><img src="/assets/oop_inheritance_polymorphism.jpg"" alt="类的继承结构与多态" loading="lazy"></p>
-<h3 id="总结">总结</h3><p>Python 是动态类型语言，Python 中的对象可以动态的添加属性，对象的方法其实也是属性，只不过和该属性对应的是一个可以调用的函数。在面向对象的世界中，<strong>一切皆为对象</strong>，我们定义的类也是对象，所以<strong>类也可以接收消息</strong>，对应的方法是类方法或静态方法。通过继承，我们<strong>可以从已有的类创建新类</strong>，实现对已有类代码的复用。</p>
-</div></article></div><aside class="lesson-toc" aria-label="本页目录"><div class="lesson-toc-inner"><div class="toc-title">本页目录</div><ul><li class="toc-level-2"><a href="#面向对象编程进阶">面向对象编程进阶</a></li><li class="toc-level-3"><a href="#可见性和属性装饰器">可见性和属性装饰器</a></li><li class="toc-level-3"><a href="#动态属性">动态属性</a></li><li class="toc-level-3"><a href="#静态方法和类方法">静态方法和类方法</a></li><li class="toc-level-3"><a href="#继承和多态">继承和多态</a></li><li class="toc-level-3"><a href="#总结">总结</a></li></ul><a class="to-top" href="#top">回到顶部</a></div><button class="panel-toggle" type="button" data-panel-toggle="lessonToc" aria-expanded="true" aria-label="折叠本页目录" title="折叠本页目录"><svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5 15 12l-5.5 5.5"/><path d="M5 6.5 10.5 12 5 17.5"/></svg><svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button><button class="panel-rail-icon" type="button" data-panel-rail="lessonToc" aria-label="展开本页目录" title="展开本页目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button></aside></main><footer>by天才程序员</footer><script src="/script.js"></script></body></html>
+<p>继承的语法是在定义类的时候，在类名后的圆括号中指定当前类的父类。如果定义一个类的时候没有指定父类，那么默认继承<code>object</code>类。<code>object</code>类是 Python 中的顶级类，这也就意味着所有的类都是它的子类，要么直接继承它，要么间接继承它。Python 语言也允许多重继承，也就是说一个类可以有一个或多个父类，关于多重继承的问题我们在后面会有更为详细的讨论。通过继承，子类既可以复用父类提供的属性和方法，也可以定义自己特有的属性和方法；通过方法重写，子类还可以调整继承来的行为。</p>
+<h3 id="知识点总结">知识点总结</h3><h4 id="一-属性可见性">一、属性可见性</h4><ul>
+<li>在属性名前添加一个下划线（如<code>_name</code>）表示这是一个供内部使用的约定，外部仍然可以访问它。</li>
+<li>以两个下划线开头的属性（如<code>__name</code>）会触发名称改写，类外不能直接通过<code>对象.__name</code>访问。它并不是绝对无法访问，Python 主要借此避免意外访问和子类命名冲突。</li>
+<li>Python 更常依靠约定来表达属性的使用范围。设计类时应优先考虑清晰、易用的接口，不必为了隐藏而隐藏属性。</li>
+</ul>
+<h4 id="二-动态属性与-__slots__">二、动态属性与`__slots__`</h4><ul>
+<li>Python 对象通常可以在创建后动态添加属性，例如<code>stu.sex = &#39;女&#39;</code>。</li>
+<li>在类中定义<code>__slots__</code>可以限制该类实例可设置的属性名称，例如<code>__slots__ = (&#39;name&#39;, &#39;age&#39;)</code>。试图添加未列出的属性会引发<code>AttributeError</code>。</li>
+<li><code>__slots__</code>用于限制实例属性，使用前要确认是否确实需要这种限制。</li>
+</ul>
+<h4 id="三-对象方法-静态方法-类方法和属性装饰器">三、对象方法、静态方法、类方法和属性装饰器</h4><ul>
+<li>对象方法的第一个参数通常是<code>self</code>，用于访问当前对象的属性和方法。</li>
+<li>静态方法使用<code>@staticmethod</code>声明，不会自动接收实例或类作为第一个参数，适合放置与类主题相关、但不需要访问实例或类数据的操作。</li>
+<li>类方法使用<code>@classmethod</code>声明，第一个参数通常写作<code>cls</code>，表示当前类对象。</li>
+<li><code>@property</code>可以把方法包装成属性式的访问方式。使用时通过<code>对象.属性名</code>读取，不需要添加括号。</li>
+<li>getter负责读取属性，使用<code>@property</code>定义；setter负责设置属性，使用<code>@属性名.setter</code>定义，两者的方法名保持一致。</li>
+<li>私有属性可以保存内部数据，公开属性的getter和setter可以提供受控的读写接口。setter先检查再保存，初始化时也可以通过该接口统一校验。</li>
+<li>命名时应使用能够表达用途的英文名称，例如<code>is_valid</code>、<code>perimeter</code>和<code>area</code>。</li>
+</ul>
+<h4 id="四-继承-方法重写与多态">四、继承、方法重写与多态</h4><ul>
+<li>定义子类时，在类名后的圆括号中写出父类名称，例如<code>class Student(Person):</code>。</li>
+<li>子类初始化时，可以用<code>super().__init__(...)</code>复用父类的初始化逻辑。</li>
+<li>子类定义与父类同名的方法，就重写了继承的方法。需要保留父类处理时，可以在子类方法中调用<code>super().方法名(...)</code>，再添加或调整子类行为。</li>
+<li>多态体现在不同类型的对象可以响应相同的方法调用，并各自执行合适的实现。调用代码可以围绕共同的方法接口组织。</li>
+<li>重写方法时要让参数和用途与父类约定保持兼容，这样子类对象才能在原本使用父类对象的地方正常工作。</li>
+</ul>
+<h4 id="五-复习时的易错点">五、复习时的易错点</h4><ul>
+<li><code>__name</code>并非绝对私有，名称改写也不等同于安全机制。</li>
+<li><code>__slots__</code>中列出的是允许设置的实例属性名称，动态添加其他属性会失败。</li>
+<li><code>@staticmethod</code>和<code>@classmethod</code>不是对象方法的另一种写法。静态方法没有自动传入的<code>self</code>或<code>cls</code>，类方法会自动接收类对象。</li>
+<li><code>@property</code>修饰的方法通过属性方式访问，调用时不要写成<code>对象.属性名()</code>。</li>
+<li>只定义getter的属性是只读属性，直接赋值会引发<code>AttributeError</code>。需要支持赋值时，应添加对应的setter。</li>
+<li>getter和setter内部应访问用于存储数据的属性，例如<code>self.__age</code>。使用<code>self.age</code>读取或赋值会反复触发自身，导致<code>RecursionError</code>。</li>
+<li>子类重写方法后，子类对象默认执行子类版本。若需要父类版本的行为，要在子类方法内明确调用<code>super()</code>。</li>
+<li>多态的重点是不同对象可以使用相同的调用形式并表现出不同的行为，不是简单地把不同对象放在同一个列表中。</li>
+</ul>
+</div></article></div><aside class="lesson-toc" aria-label="本页目录"><div class="lesson-toc-inner"><div class="toc-title">本页目录</div><ul><li class="toc-level-2"><a href="#面向对象编程进阶">面向对象编程进阶</a></li><li class="toc-level-3"><a href="#可见性和属性装饰器">可见性和属性装饰器</a></li><li class="toc-level-3"><a href="#动态属性">动态属性</a></li><li class="toc-level-3"><a href="#静态方法和类方法">静态方法和类方法</a></li><li class="toc-level-3"><a href="#继承和多态">继承和多态</a></li><li class="toc-level-3"><a href="#知识点总结">知识点总结</a></li></ul><a class="to-top" href="#top">回到顶部</a></div><button class="panel-toggle" type="button" data-panel-toggle="lessonToc" aria-expanded="true" aria-label="折叠本页目录" title="折叠本页目录"><svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5 15 12l-5.5 5.5"/><path d="M5 6.5 10.5 12 5 17.5"/></svg><svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button><button class="panel-rail-icon" type="button" data-panel-rail="lessonToc" aria-label="展开本页目录" title="展开本页目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button></aside></main><footer>by天才程序员</footer><script src="/script.js"></script></body></html>
