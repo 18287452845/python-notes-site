@@ -1,0 +1,803 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Python 基础课程讲义：20.模块与常用标准库"><title>20.模块与常用标准库｜Python 编程基础</title><link rel="stylesheet" href="/style.css"><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true,processEnvironments:true},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><div class="reading-progress" id="reading-progress" aria-hidden="true"></div><header class="site-header"><div class="header-inner"><a class="brand" href="/index.html"><span class="brand-icon">🐍</span><span class="brand-text"><span>Python 编程基础</span><small>Python 基础课程讲义</small></span></a><a class="back-home" href="/index.html">课程首页</a></div></header><main class="page-layout"><aside class="course-nav" aria-label="课程章节"><div class="course-nav-inner"><div class="nav-title">课程章节</div><div class="nav-group"><span class="group-icon">🧱</span>01-基础语法</div><ul><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/01.%E5%88%9D%E8%AF%86Python.html">01.初识Python</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/02.%E7%AC%AC%E4%B8%80%E4%B8%AAPython%E7%A8%8B%E5%BA%8F.html">02.第一个Python程序</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/03.Python%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E5%8F%98%E9%87%8F.html">03.Python语言中的变量</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/04.Python%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E8%BF%90%E7%AE%97%E7%AC%A6.html">04.Python语言中的运算符</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/05.%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84.html">05.分支结构</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/06.%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84.html">06.循环结构</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/%E5%AE%9E%E9%AA%8C1.%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验1.基础语法综合实验</a></li></ul><div class="nav-group"><span class="group-icon">🗂</span>02-数据结构</div><ul><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/08.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%88%97%E8%A1%A8-1.html">08.常用数据结构之列表-1</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/09.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%88%97%E8%A1%A8-2.html">09.常用数据结构之列表-2</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/10.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%85%83%E7%BB%84.html">10.常用数据结构之元组</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/11.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%AD%97%E7%AC%A6%E4%B8%B2.html">11.常用数据结构之字符串</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/12.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E9%9B%86%E5%90%88.html">12.常用数据结构之集合</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/13.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%AD%97%E5%85%B8.html">13.常用数据结构之字典</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E9%AA%8C2.%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验2.数据结构综合实验</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E9%AA%8C%E6%89%8B%E5%86%8C.%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%9F%BA%E7%A1%80%E5%AE%9E%E9%AA%8C.html">实验手册.数据结构基础实验</a></li></ul><div class="nav-group"><span class="group-icon">🔧</span>03-函数与模块</div><ul><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/14.%E5%87%BD%E6%95%B0%E5%92%8C%E6%A8%A1%E5%9D%97.html">14.函数和模块</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/16.%E5%87%BD%E6%95%B0%E4%BD%BF%E7%94%A8%E8%BF%9B%E9%98%B6.html">16.函数使用进阶</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/17.%E5%87%BD%E6%95%B0%E9%AB%98%E7%BA%A7%E5%BA%94%E7%94%A8.html">17.函数高级应用</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/%E5%AE%9E%E9%AA%8C3.%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验3.函数与模块综合实验</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/%E5%AE%9E%E9%AA%8C%E6%89%8B%E5%86%8C.%E5%87%BD%E6%95%B0%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%9F%BA%E7%A1%80%E5%AE%9E%E9%AA%8C.html">实验手册.函数与异常基础实验</a></li></ul><div class="nav-group"><span class="group-icon">📁</span>04-文件与异常</div><ul><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/21.%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86.html">21.异常处理</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/22.%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99.html">22.文件读写</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/23.%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%BA%8F%E5%88%97%E5%8C%96%E5%92%8C%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96.html">23.对象的序列化和反序列化</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/24.Python%E8%AF%BB%E5%86%99CSV%E6%96%87%E4%BB%B6.html">24.Python读写CSV文件</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/%E5%AE%9E%E9%AA%8C4.%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验4.文件与异常综合实验</a></li></ul><div class="nav-group"><span class="group-icon">🧩</span>05-面向对象</div><ul><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/18.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8.html">18.面向对象编程入门</a></li><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/19.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E8%BF%9B%E9%98%B6.html">19.面向对象编程进阶</a></li><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/20.%E6%A8%A1%E5%9D%97%E4%B8%8E%E5%B8%B8%E7%94%A8%E6%A0%87%E5%87%86%E5%BA%93.html">20.模块与常用标准库</a></li></ul><div class="nav-group"><span class="group-icon">🛠</span>06-基础项目</div><ul><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/07.%E5%88%86%E6%94%AF%E5%92%8C%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E5%AE%9E%E6%88%98.html">07.分支和循环结构实战</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/15.%E5%87%BD%E6%95%B0%E5%BA%94%E7%94%A8%E5%AE%9E%E6%88%98.html">15.函数应用实战</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/20.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E5%BA%94%E7%94%A8.html">20.面向对象编程应用</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/30.%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E7%9A%84%E5%BA%94%E7%94%A8.html">30.正则表达式的应用</a></li></ul><div class="nav-group"><span class="group-icon">📊</span>拓展-办公自动化</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/24.Python%E8%AF%BB%E5%86%99Excel%E6%96%87%E4%BB%B6-1.html">24.Python读写Excel文件-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/25.Python%E8%AF%BB%E5%86%99Excel%E6%96%87%E4%BB%B6-2.html">25.Python读写Excel文件-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/26.Python%E6%93%8D%E4%BD%9CWord%E5%92%8CPowerPoint%E6%96%87%E4%BB%B6.html">26.Python操作Word和PowerPoint文件</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/27.Python%E6%93%8D%E4%BD%9CPDF%E6%96%87%E4%BB%B6.html">27.Python操作PDF文件</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/28.Python%E5%A4%84%E7%90%86%E5%9B%BE%E5%83%8F.html">28.Python处理图像</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/29.Python%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6%E5%92%8C%E7%9F%AD%E4%BF%A1.html">29.Python发送邮件和短信</a></li></ul><div class="nav-group"><span class="group-icon">🌐</span>拓展-Web与爬虫</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/31.Python%E8%AF%AD%E8%A8%80%E8%BF%9B%E9%98%B6.html">31.Python语言进阶</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/32-33.Web%E5%89%8D%E7%AB%AF%E5%85%A5%E9%97%A8.html">32-33.Web前端入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/34-35.%E7%8E%A9%E8%BD%ACLinux%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.html">34-35.玩转Linux操作系统</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/36.%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E5%92%8CMySQL%E6%A6%82%E8%BF%B0.html">36.关系型数据库和MySQL概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/37.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDDL.html">37.SQL详解之DDL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/38.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDML.html">38.SQL详解之DML</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/39.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDQL.html">39.SQL详解之DQL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/40.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDCL.html">40.SQL详解之DCL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/41.MySQL%E6%96%B0%E7%89%B9%E6%80%A7.html">41.MySQL新特性</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/42.%E8%A7%86%E5%9B%BE%E3%80%81%E5%87%BD%E6%95%B0%E5%92%8C%E8%BF%87%E7%A8%8B.html">42.视图、函数和过程</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/43.%E7%B4%A2%E5%BC%95.html">43.索引</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/44.Python%E6%8E%A5%E5%85%A5MySQL%E6%95%B0%E6%8D%AE%E5%BA%93.html">44.Python接入MySQL数据库</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/45.%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0%E5%92%8CHiveSQL.html">45.大数据平台和HiveSQL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/46.Django%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html">46.Django快速上手</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/47.%E6%B7%B1%E5%85%A5%E6%A8%A1%E5%9E%8B.html">47.深入模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/48.%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E5%92%8CAjax%E8%AF%B7%E6%B1%82.html">48.静态资源和Ajax请求</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/49.Cookie%E5%92%8CSession.html">49.Cookie和Session</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/50.%E5%88%B6%E4%BD%9C%E6%8A%A5%E8%A1%A8.html">50.制作报表</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/51.%E6%97%A5%E5%BF%97%E5%92%8C%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7%E6%A0%8F.html">51.日志和调试工具栏</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/52.%E4%B8%AD%E9%97%B4%E4%BB%B6%E7%9A%84%E5%BA%94%E7%94%A8.html">52.中间件的应用</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/53.%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8.html">53.前后端分离开发入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/54.RESTful%E6%9E%B6%E6%9E%84%E5%92%8CDRF%E5%85%A5%E9%97%A8.html">54.RESTful架构和DRF入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/55.RESTful%E6%9E%B6%E6%9E%84%E5%92%8CDRF%E8%BF%9B%E9%98%B6.html">55.RESTful架构和DRF进阶</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/56.%E4%BD%BF%E7%94%A8%E7%BC%93%E5%AD%98.html">56.使用缓存</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/57.%E6%8E%A5%E5%85%A5%E4%B8%89%E6%96%B9%E5%B9%B3%E5%8F%B0.html">57.接入三方平台</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/58.%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1%E5%92%8C%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1.html">58.异步任务和定时任务</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/59.%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95.html">59.单元测试</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/60.%E9%A1%B9%E7%9B%AE%E4%B8%8A%E7%BA%BF.html">60.项目上线</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/61.%E7%BD%91%E7%BB%9C%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E6%A6%82%E8%BF%B0.html">61.网络数据采集概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/62.%E7%94%A8Python%E8%8E%B7%E5%8F%96%E7%BD%91%E7%BB%9C%E8%B5%84%E6%BA%90-1.html">62.用Python获取网络资源-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/62.%E7%94%A8Python%E8%A7%A3%E6%9E%90HTML%E9%A1%B5%E9%9D%A2-2.html">62.用Python解析HTML页面-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-1.html">63.Python中的并发编程-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-2.html">63.Python中的并发编程-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-3.html">63.Python中的并发编程-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9C%A8%E7%88%AC%E8%99%AB%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8.html">63.并发编程在爬虫中的应用</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/64.%E4%BD%BF%E7%94%A8Selenium%E6%8A%93%E5%8F%96%E7%BD%91%E9%A1%B5%E5%8A%A8%E6%80%81%E5%86%85%E5%AE%B9.html">64.使用Selenium抓取网页动态内容</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/65.%E7%88%AC%E8%99%AB%E6%A1%86%E6%9E%B6Scrapy%E7%AE%80%E4%BB%8B.html">65.爬虫框架Scrapy简介</a></li></ul><div class="nav-group"><span class="group-icon">📈</span>拓展-数据分析</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/66.%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E6%A6%82%E8%BF%B0.html">66.数据分析概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/67.%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.html">67.环境准备</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/68.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-1.html">68.NumPy的应用-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/69.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-2.html">69.NumPy的应用-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/70.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-3.html">70.NumPy的应用-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/71.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-4.html">71.NumPy的应用-4</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/72.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-1.html">72.深入浅出pandas-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/73.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-2.html">73.深入浅出pandas-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/74.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-3.html">74.深入浅出pandas-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/75.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-4.html">75.深入浅出pandas-4</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/76.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-5.html">76.深入浅出pandas-5</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/77.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-6.html">77.深入浅出pandas-6</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/78.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-1.html">78.数据可视化-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/79.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-2.html">79.数据可视化-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/80.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-3.html">80.数据可视化-3</a></li></ul><div class="nav-group"><span class="group-icon">🤖</span>拓展-机器学习</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/81.%E6%B5%85%E8%B0%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">81.浅谈机器学习</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/82.k%E6%9C%80%E8%BF%91%E9%82%BB%E7%AE%97%E6%B3%95.html">82.k最近邻算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/83.%E5%86%B3%E7%AD%96%E6%A0%91%E5%92%8C%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">83.决策树和随机森林</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/84.%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E7%AE%97%E6%B3%95.html">84.朴素贝叶斯算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/85.%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B.html">85.回归模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/86.K-Means%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html">86.K-Means聚类算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/87.%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html">87.集成学习算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/88.%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B.html">88.神经网络模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/89.%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86%E5%85%A5%E9%97%A8.html">89.自然语言处理入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/90.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%AE%9E%E6%88%98.html">90.机器学习实战</a></li></ul></div><button class="panel-toggle" type="button" data-panel-toggle="courseNav" aria-expanded="true" aria-label="折叠课程目录" title="折叠课程目录"><svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg><svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5 15 12l-5.5 5.5"/><path d="M5 6.5 10.5 12 5 17.5"/></svg></button><button class="panel-rail-icon" type="button" data-panel-rail="courseNav" aria-label="展开课程目录" title="展开课程目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5 15 12l-5.5 5.5"/><path d="M5 6.5 10.5 12 5 17.5"/></svg></button></aside><div class="content-area"><details class="mobile-course-nav"><summary>课程章节</summary><div class="mobile-course-links"><div class="nav-group"><span class="group-icon">🧱</span>01-基础语法</div><ul><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/01.%E5%88%9D%E8%AF%86Python.html">01.初识Python</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/02.%E7%AC%AC%E4%B8%80%E4%B8%AAPython%E7%A8%8B%E5%BA%8F.html">02.第一个Python程序</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/03.Python%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E5%8F%98%E9%87%8F.html">03.Python语言中的变量</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/04.Python%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E8%BF%90%E7%AE%97%E7%AC%A6.html">04.Python语言中的运算符</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/05.%E5%88%86%E6%94%AF%E7%BB%93%E6%9E%84.html">05.分支结构</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/06.%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84.html">06.循环结构</a></li><li><a href="/pages/01-%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/%E5%AE%9E%E9%AA%8C1.%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验1.基础语法综合实验</a></li></ul><div class="nav-group"><span class="group-icon">🗂</span>02-数据结构</div><ul><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/08.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%88%97%E8%A1%A8-1.html">08.常用数据结构之列表-1</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/09.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%88%97%E8%A1%A8-2.html">09.常用数据结构之列表-2</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/10.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%85%83%E7%BB%84.html">10.常用数据结构之元组</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/11.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%AD%97%E7%AC%A6%E4%B8%B2.html">11.常用数据结构之字符串</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/12.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E9%9B%86%E5%90%88.html">12.常用数据结构之集合</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/13.%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B9%8B%E5%AD%97%E5%85%B8.html">13.常用数据结构之字典</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E9%AA%8C2.%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验2.数据结构综合实验</a></li><li><a href="/pages/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E5%AE%9E%E9%AA%8C%E6%89%8B%E5%86%8C.%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%9F%BA%E7%A1%80%E5%AE%9E%E9%AA%8C.html">实验手册.数据结构基础实验</a></li></ul><div class="nav-group"><span class="group-icon">🔧</span>03-函数与模块</div><ul><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/14.%E5%87%BD%E6%95%B0%E5%92%8C%E6%A8%A1%E5%9D%97.html">14.函数和模块</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/16.%E5%87%BD%E6%95%B0%E4%BD%BF%E7%94%A8%E8%BF%9B%E9%98%B6.html">16.函数使用进阶</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/17.%E5%87%BD%E6%95%B0%E9%AB%98%E7%BA%A7%E5%BA%94%E7%94%A8.html">17.函数高级应用</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/%E5%AE%9E%E9%AA%8C3.%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验3.函数与模块综合实验</a></li><li><a href="/pages/03-%E5%87%BD%E6%95%B0%E4%B8%8E%E6%A8%A1%E5%9D%97/%E5%AE%9E%E9%AA%8C%E6%89%8B%E5%86%8C.%E5%87%BD%E6%95%B0%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%9F%BA%E7%A1%80%E5%AE%9E%E9%AA%8C.html">实验手册.函数与异常基础实验</a></li></ul><div class="nav-group"><span class="group-icon">📁</span>04-文件与异常</div><ul><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/21.%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86.html">21.异常处理</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/22.%E6%96%87%E4%BB%B6%E8%AF%BB%E5%86%99.html">22.文件读写</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/23.%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%BA%8F%E5%88%97%E5%8C%96%E5%92%8C%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96.html">23.对象的序列化和反序列化</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/24.Python%E8%AF%BB%E5%86%99CSV%E6%96%87%E4%BB%B6.html">24.Python读写CSV文件</a></li><li><a href="/pages/04-%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8/%E5%AE%9E%E9%AA%8C4.%E6%96%87%E4%BB%B6%E4%B8%8E%E5%BC%82%E5%B8%B8%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C.html">实验4.文件与异常综合实验</a></li></ul><div class="nav-group"><span class="group-icon">🧩</span>05-面向对象</div><ul><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/18.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8.html">18.面向对象编程入门</a></li><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/19.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E8%BF%9B%E9%98%B6.html">19.面向对象编程进阶</a></li><li><a href="/pages/05-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/20.%E6%A8%A1%E5%9D%97%E4%B8%8E%E5%B8%B8%E7%94%A8%E6%A0%87%E5%87%86%E5%BA%93.html">20.模块与常用标准库</a></li></ul><div class="nav-group"><span class="group-icon">🛠</span>06-基础项目</div><ul><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/07.%E5%88%86%E6%94%AF%E5%92%8C%E5%BE%AA%E7%8E%AF%E7%BB%93%E6%9E%84%E5%AE%9E%E6%88%98.html">07.分支和循环结构实战</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/15.%E5%87%BD%E6%95%B0%E5%BA%94%E7%94%A8%E5%AE%9E%E6%88%98.html">15.函数应用实战</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/20.%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B%E5%BA%94%E7%94%A8.html">20.面向对象编程应用</a></li><li><a href="/pages/06-%E5%9F%BA%E7%A1%80%E9%A1%B9%E7%9B%AE/30.%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E7%9A%84%E5%BA%94%E7%94%A8.html">30.正则表达式的应用</a></li></ul><div class="nav-group"><span class="group-icon">📊</span>拓展-办公自动化</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/24.Python%E8%AF%BB%E5%86%99Excel%E6%96%87%E4%BB%B6-1.html">24.Python读写Excel文件-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/25.Python%E8%AF%BB%E5%86%99Excel%E6%96%87%E4%BB%B6-2.html">25.Python读写Excel文件-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/26.Python%E6%93%8D%E4%BD%9CWord%E5%92%8CPowerPoint%E6%96%87%E4%BB%B6.html">26.Python操作Word和PowerPoint文件</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/27.Python%E6%93%8D%E4%BD%9CPDF%E6%96%87%E4%BB%B6.html">27.Python操作PDF文件</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/28.Python%E5%A4%84%E7%90%86%E5%9B%BE%E5%83%8F.html">28.Python处理图像</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96/29.Python%E5%8F%91%E9%80%81%E9%82%AE%E4%BB%B6%E5%92%8C%E7%9F%AD%E4%BF%A1.html">29.Python发送邮件和短信</a></li></ul><div class="nav-group"><span class="group-icon">🌐</span>拓展-Web与爬虫</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/31.Python%E8%AF%AD%E8%A8%80%E8%BF%9B%E9%98%B6.html">31.Python语言进阶</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/32-33.Web%E5%89%8D%E7%AB%AF%E5%85%A5%E9%97%A8.html">32-33.Web前端入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/34-35.%E7%8E%A9%E8%BD%ACLinux%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F.html">34-35.玩转Linux操作系统</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/36.%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93%E5%92%8CMySQL%E6%A6%82%E8%BF%B0.html">36.关系型数据库和MySQL概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/37.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDDL.html">37.SQL详解之DDL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/38.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDML.html">38.SQL详解之DML</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/39.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDQL.html">39.SQL详解之DQL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/40.SQL%E8%AF%A6%E8%A7%A3%E4%B9%8BDCL.html">40.SQL详解之DCL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/41.MySQL%E6%96%B0%E7%89%B9%E6%80%A7.html">41.MySQL新特性</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/42.%E8%A7%86%E5%9B%BE%E3%80%81%E5%87%BD%E6%95%B0%E5%92%8C%E8%BF%87%E7%A8%8B.html">42.视图、函数和过程</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/43.%E7%B4%A2%E5%BC%95.html">43.索引</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/44.Python%E6%8E%A5%E5%85%A5MySQL%E6%95%B0%E6%8D%AE%E5%BA%93.html">44.Python接入MySQL数据库</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/45.%E5%A4%A7%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0%E5%92%8CHiveSQL.html">45.大数据平台和HiveSQL</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/46.Django%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html">46.Django快速上手</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/47.%E6%B7%B1%E5%85%A5%E6%A8%A1%E5%9E%8B.html">47.深入模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/48.%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90%E5%92%8CAjax%E8%AF%B7%E6%B1%82.html">48.静态资源和Ajax请求</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/49.Cookie%E5%92%8CSession.html">49.Cookie和Session</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/50.%E5%88%B6%E4%BD%9C%E6%8A%A5%E8%A1%A8.html">50.制作报表</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/51.%E6%97%A5%E5%BF%97%E5%92%8C%E8%B0%83%E8%AF%95%E5%B7%A5%E5%85%B7%E6%A0%8F.html">51.日志和调试工具栏</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/52.%E4%B8%AD%E9%97%B4%E4%BB%B6%E7%9A%84%E5%BA%94%E7%94%A8.html">52.中间件的应用</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/53.%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E5%BC%80%E5%8F%91%E5%85%A5%E9%97%A8.html">53.前后端分离开发入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/54.RESTful%E6%9E%B6%E6%9E%84%E5%92%8CDRF%E5%85%A5%E9%97%A8.html">54.RESTful架构和DRF入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/55.RESTful%E6%9E%B6%E6%9E%84%E5%92%8CDRF%E8%BF%9B%E9%98%B6.html">55.RESTful架构和DRF进阶</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/56.%E4%BD%BF%E7%94%A8%E7%BC%93%E5%AD%98.html">56.使用缓存</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/57.%E6%8E%A5%E5%85%A5%E4%B8%89%E6%96%B9%E5%B9%B3%E5%8F%B0.html">57.接入三方平台</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/58.%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1%E5%92%8C%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1.html">58.异步任务和定时任务</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/59.%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95.html">59.单元测试</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/60.%E9%A1%B9%E7%9B%AE%E4%B8%8A%E7%BA%BF.html">60.项目上线</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/61.%E7%BD%91%E7%BB%9C%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E6%A6%82%E8%BF%B0.html">61.网络数据采集概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/62.%E7%94%A8Python%E8%8E%B7%E5%8F%96%E7%BD%91%E7%BB%9C%E8%B5%84%E6%BA%90-1.html">62.用Python获取网络资源-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/62.%E7%94%A8Python%E8%A7%A3%E6%9E%90HTML%E9%A1%B5%E9%9D%A2-2.html">62.用Python解析HTML页面-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-1.html">63.Python中的并发编程-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-2.html">63.Python中的并发编程-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.Python%E4%B8%AD%E7%9A%84%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B-3.html">63.Python中的并发编程-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/63.%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%E5%9C%A8%E7%88%AC%E8%99%AB%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8.html">63.并发编程在爬虫中的应用</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/64.%E4%BD%BF%E7%94%A8Selenium%E6%8A%93%E5%8F%96%E7%BD%91%E9%A1%B5%E5%8A%A8%E6%80%81%E5%86%85%E5%AE%B9.html">64.使用Selenium抓取网页动态内容</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-Web%E4%B8%8E%E7%88%AC%E8%99%AB/65.%E7%88%AC%E8%99%AB%E6%A1%86%E6%9E%B6Scrapy%E7%AE%80%E4%BB%8B.html">65.爬虫框架Scrapy简介</a></li></ul><div class="nav-group"><span class="group-icon">📈</span>拓展-数据分析</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/66.%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E6%A6%82%E8%BF%B0.html">66.数据分析概述</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/67.%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.html">67.环境准备</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/68.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-1.html">68.NumPy的应用-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/69.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-2.html">69.NumPy的应用-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/70.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-3.html">70.NumPy的应用-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/71.NumPy%E7%9A%84%E5%BA%94%E7%94%A8-4.html">71.NumPy的应用-4</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/72.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-1.html">72.深入浅出pandas-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/73.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-2.html">73.深入浅出pandas-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/74.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-3.html">74.深入浅出pandas-3</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/75.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-4.html">75.深入浅出pandas-4</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/76.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-5.html">76.深入浅出pandas-5</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/77.%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BApandas-6.html">77.深入浅出pandas-6</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/78.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-1.html">78.数据可视化-1</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/79.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-2.html">79.数据可视化-2</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90/80.%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96-3.html">80.数据可视化-3</a></li></ul><div class="nav-group"><span class="group-icon">🤖</span>拓展-机器学习</div><ul><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/81.%E6%B5%85%E8%B0%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">81.浅谈机器学习</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/82.k%E6%9C%80%E8%BF%91%E9%82%BB%E7%AE%97%E6%B3%95.html">82.k最近邻算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/83.%E5%86%B3%E7%AD%96%E6%A0%91%E5%92%8C%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">83.决策树和随机森林</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/84.%E6%9C%B4%E7%B4%A0%E8%B4%9D%E5%8F%B6%E6%96%AF%E7%AE%97%E6%B3%95.html">84.朴素贝叶斯算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/85.%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B.html">85.回归模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/86.K-Means%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html">86.K-Means聚类算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/87.%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html">87.集成学习算法</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/88.%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%9E%8B.html">88.神经网络模型</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/89.%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86%E5%85%A5%E9%97%A8.html">89.自然语言处理入门</a></li><li><a href="/pages/%E6%8B%93%E5%B1%95-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/90.%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%AE%9E%E6%88%98.html">90.机器学习实战</a></li></ul></div></details><article class="lesson"><div class="lesson-content" id="top"><h1 id="20-模块与常用标准库">20.模块与常用标准库</h1><h2 id="模块与常用标准库">模块与常用标准库</h2><p>前面我们学习了如何定义类、创建对象，以及通过属性和方法组织程序。随着程序功能越来越多，我们会遇到一个问题：如果所有代码都写在同一个文件中，查找和维护代码就会越来越麻烦。另一方面，获取时间、生成随机数、绘制图形等功能，Python 已经为我们提供了现成的工具。怎样把这些工具用起来呢？本节我们就来系统认识<strong>模块</strong>，并学习<code>time</code>、<code>random</code>和<code>turtle</code>三个常用的标准库模块。</p>
+<h3 id="认识模块">认识模块</h3><p>我们可以把一组相关的变量、函数和类放在一个 Python 文件中，在其他文件中导入并使用它们。这样的文件就是一种常见的<strong>模块</strong>，文件名去掉<code>.py</code>后，通常就是模块名。例如，<code>student_tools.py</code>对应的模块名是<code>student_tools</code>。</p>
+<p>模块可以帮助我们按照功能组织代码，也可以让多个程序复用同一份代码。前面使用过的<code>math</code>、<code>random</code>等模块，就已经封装好了许多常见功能，导入后便可以使用。</p>
+<p>根据来源，大家经常会接触到下面三类模块。</p>
+<table>
+<thead>
+<tr>
+<th>模块来源</th>
+<th>说明</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标准库模块</td>
+<td>随 Python 提供，具体功能可能需要相应的系统组件支持</td>
+<td><code>time</code>、<code>random</code>、<code>turtle</code></td>
+</tr>
+<tr>
+<td>第三方模块</td>
+<td>由其他开发者提供，使用前通常需要另外安装</td>
+<td><code>pyfiglet</code>、<code>openpyxl</code></td>
+</tr>
+<tr>
+<td>自定义模块</td>
+<td>根据自己的需求编写的模块</td>
+<td>保存学生相关函数的<code>student_tools.py</code></td>
+</tr>
+</tbody></table>
+<p>本节学习的三个模块都属于<strong>Python 标准库</strong>。其中，<code>turtle</code>绘图需要图形桌面和 Tk 支持，我们稍后会说明它的运行方式。</p>
+<h3 id="导入模块">导入模块</h3><h4 id="使用-import-导入模块">使用`import`导入模块</h4><p>使用<code>import 模块名</code>导入模块后，可以通过<code>模块名.成员名</code>访问模块提供的函数、类和变量。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random
+
+number = random.randint(1, 6)
+print(f'掷出的点数：{number}')</code></pre></div><p><code>random.randint(1, 6)</code>会生成一个从<code>1</code>到<code>6</code>的随机整数，包括<code>1</code>和<code>6</code>。这里的<code>random</code>是模块名，<code>randint</code>是模块中的函数。由于结果是随机的，多次运行可能得到不同的点数。</p>
+<p>前面调用对象方法时也用过点号，大家可以结合下面的写法理解它们各自访问的内容。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>random.randint(1, 6)</code></td>
+<td>调用<code>random</code>模块中的<code>randint</code>函数</td>
+</tr>
+<tr>
+<td><code>turtle.Turtle()</code></td>
+<td>使用<code>turtle</code>模块中的<code>Turtle</code>类创建对象</td>
+</tr>
+<tr>
+<td><code>pen.circle(70)</code></td>
+<td>调用画笔对象<code>pen</code>的<code>circle</code>方法</td>
+</tr>
+</tbody></table>
+<h4 id="使用-from---import--导入指定成员">使用`from ... import ...`导入指定成员</h4><p>如果只需要模块中的某个函数，可以把它单独导入。导入后，直接通过函数名调用。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">from random import randint
+
+number = randint(1, 6)
+print(f'掷出的点数：{number}')</code></pre></div><p>这一写法也可以一次导入多个成员，例如<code>from random import randint, choice</code>。需要注意的是，导入的名字要与当前文件中的其他名字区分开，避免后面的赋值或函数定义覆盖它。</p>
+<h4 id="使用-as-设置别名">使用`as`设置别名</h4><p>我们还可以在导入时使用<code>as</code>设置别名，之后通过别名访问模块。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random as rd
+
+print(rd.randint(1, 6))</code></pre></div><p>下面对几种导入写法做一个对比。</p>
+<table>
+<thead>
+<tr>
+<th>导入方式</th>
+<th>调用示例</th>
+<th>使用特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>import random</code></td>
+<td><code>random.randint(1, 6)</code></td>
+<td>可以直接看出函数来自哪个模块</td>
+</tr>
+<tr>
+<td><code>from random import randint</code></td>
+<td><code>randint(1, 6)</code></td>
+<td>直接使用导入的函数名</td>
+</tr>
+<tr>
+<td><code>import random as rd</code></td>
+<td><code>rd.randint(1, 6)</code></td>
+<td>通过模块别名调用</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>学习新模块时，可以先使用<code>import 模块名</code>的写法，方便辨认函数的来源。给自己的文件起名时，要避开<code>time.py</code>、<code>random.py</code>和<code>turtle.py</code>等已有模块名，否则可能发生导入冲突。模块名通常使用小写英文字母，多个单词之间用下划线连接，例如<code>student_tools.py</code>。</p>
+</blockquote>
+<h3 id="编写和使用自定义模块">编写和使用自定义模块</h3><p>假设我们经常需要计算学生的平均成绩，可以把这个功能放进一个单独的模块中。先在同一个文件夹中创建下面两个文件。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">模块练习/
+    student_tools.py
+    main.py</code></pre></div><p>在<code>student_tools.py</code>中定义计算平均成绩的函数。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">def calculate_average(scores):
+    """计算平均成绩，成绩列表为空时返回0"""
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)</code></pre></div><p>然后在<code>main.py</code>中导入并使用这个模块。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import student_tools
+
+scores = [90, 85, 95]
+average = student_tools.calculate_average(scores)
+print(f'平均成绩：{average:.1f}')</code></pre></div><p>运行<code>main.py</code>，结果如下。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">平均成绩：90.0</code></pre></div><p>导入时写的是<code>import student_tools</code>，模块名后面省略<code>.py</code>。只要把这两个文件放在同一个文件夹中，再运行<code>main.py</code>，Python 就可以找到我们编写的模块。</p>
+<h4 id="模块中的测试代码">模块中的测试代码</h4><p>有时候，我们希望直接运行<code>student_tools.py</code>时，可以顺便测试里面的函数。这时可以通过判断<code>__name__</code>来控制测试代码的执行，将<code>student_tools.py</code>改成下面这样。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">def calculate_average(scores):
+    """计算平均成绩，成绩列表为空时返回0"""
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
+
+
+if __name__ == '__main__':
+    print(calculate_average([90, 85, 95]))</code></pre></div><p>当这个文件被直接运行时，<code>__name__</code>的值是<code>&#39;__main__&#39;</code>，条件成立，程序会输出<code>90.0</code>。当<code>main.py</code>通过<code>import student_tools</code>导入它时，<code>student_tools.py</code>内部的<code>__name__</code>是<code>&#39;student_tools&#39;</code>，条件不成立，测试代码就会跳过。</p>
+<p>导入模块时，Python 会执行模块顶层的语句。把测试代码放在<code>if __name__ == &#39;__main__&#39;:</code>下面，可以让模块同时满足“直接运行时进行测试”和“被导入时提供功能”的需要。同一次程序运行中，重复导入同一个模块，通常会复用已经加载的模块。</p>
+<h3 id="理解程序入口-if-__name__----__main__">理解程序入口`if __name__ == '__main__'`</h3><p>在前面的例子中，条件成立后只执行了一条测试语句。如果程序需要依次完成读取数据、处理数据、显示结果等多个步骤，我们通常会把这些启动操作放进一个名为<code>main</code>的函数，再在文件末尾调用它。大家在后面的五环案例中也会看到下面这两行代码。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">if __name__ == '__main__':
+    main()</code></pre></div><p>这段代码可以理解为：<strong>当前文件被直接运行时，调用<code>main</code>函数，启动这个文件安排的主要任务。</strong> 我们把它分开来看。</p>
+<table>
+<thead>
+<tr>
+<th>代码组成</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>__name__</code></td>
+<td>Python 为当前模块自动设置的变量，名称前后各有两个下划线</td>
+</tr>
+<tr>
+<td><code>&#39;__main__&#39;</code></td>
+<td>文件被直接运行时，Python 赋给<code>__name__</code>的字符串值</td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>比较左右两个值是否相等</td>
+</tr>
+<tr>
+<td><code>if __name__ == &#39;__main__&#39;:</code></td>
+<td>判断当前文件是否正在被直接运行</td>
+</tr>
+<tr>
+<td><code>main()</code></td>
+<td>调用事先定义好的<code>main</code>函数，执行函数体中的语句</td>
+</tr>
+</tbody></table>
+<h4 id="定义-main-函数和调用-main-函数">定义`main`函数和调用`main`函数</h4><p>下面把学生成绩计算的启动步骤放进<code>main</code>函数。将代码保存为<code>score_report.py</code>。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">def calculate_average(scores):
+    """计算平均成绩，成绩列表为空时返回0"""
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
+
+
+def main():
+    """组织成绩计算和结果显示"""
+    scores = [90, 85, 95]
+    average = calculate_average(scores)
+    print(f'平均成绩：{average:.1f}')
+
+
+if __name__ == '__main__':
+    main()</code></pre></div><p>这里的<code>def main():</code>定义了一个函数。程序执行到这个定义时，会创建函数，函数体中的成绩计算要等到调用<code>main()</code>时才执行。</p>
+<p><code>main</code>是我们按照习惯选用的函数名，可以根据需要换成其他合适的名字。Python 会按照普通函数的规则处理它，需要在代码中明确调用，函数体才会执行。使用统一的<code>main</code>名称，可以方便阅读程序的人找到主要任务的组织位置。</p>
+<h4 id="直接运行文件时的执行过程">直接运行文件时的执行过程</h4><p>运行<code>score_report.py</code>后，程序大致按下面的顺序执行。</p>
+<ol>
+<li>Python 将当前模块的<code>__name__</code>设置为<code>&#39;__main__&#39;</code>。</li>
+<li>执行两个<code>def</code>语句，定义<code>calculate_average</code>和<code>main</code>函数。</li>
+<li>执行文件末尾的条件判断，<code>__name__ == &#39;__main__&#39;</code>的结果为<code>True</code>。</li>
+<li>进入缩进的代码块，调用<code>main()</code>。</li>
+<li>在<code>main</code>中准备成绩列表、计算平均分，再显示结果。</li>
+</ol>
+<p>运行结果如下。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">平均成绩：90.0</code></pre></div><h4 id="被其他文件导入时的执行过程">被其他文件导入时的执行过程</h4><p>在同一个文件夹中新建<code>use_report.py</code>，导入刚才的模块并使用其中的函数。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import score_report
+
+scores = [80, 90, 100]
+average = score_report.calculate_average(scores)
+print(f'另一组成绩的平均分：{average:.1f}')</code></pre></div><p>运行<code>use_report.py</code>，结果如下。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">另一组成绩的平均分：90.0</code></pre></div><p>这次运行时，<code>use_report.py</code>是直接运行的文件，它内部的<code>__name__</code>为<code>&#39;__main__&#39;</code>。<code>score_report.py</code>通过导入方式加载，它内部的<code>__name__</code>为<code>&#39;score_report&#39;</code>。因此，<code>score_report.py</code>末尾的条件判断结果为<code>False</code>，程序会跳过缩进的<code>main()</code>调用。随后，<code>use_report.py</code>继续使用模块中的<code>calculate_average</code>函数完成自己的任务。</p>
+<table>
+<thead>
+<tr>
+<th><code>score_report.py</code>的使用方式</th>
+<th>它内部的<code>__name__</code></th>
+<th>条件是否成立</th>
+<th>是否通过入口调用<code>main()</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接运行<code>score_report.py</code></td>
+<td><code>&#39;__main__&#39;</code></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>在其他文件中执行<code>import score_report</code></td>
+<td><code>&#39;score_report&#39;</code></td>
+<td>否</td>
+<td>否</td>
+</tr>
+</tbody></table>
+<p>把主要任务放进<code>main</code>函数，再用入口判断控制调用，可以让同一个文件既能独立运行，又能作为模块提供函数和类。后面的五环程序也采用这一结构，将绘图启动步骤集中在<code>main</code>中。</p>
+<blockquote>
+<p><strong>注意</strong></p>
+<p><code>__name__</code>和<code>&#39;__main__&#39;</code>中的名称前后都各有两个下划线，字符串需要加引号。<code>main()</code>要缩进到<code>if</code>内部，并且在程序执行到这次调用之前完成函数定义。入口判断只控制其缩进代码块中的语句，写在外面的顶层<code>print</code>、<code>input</code>等语句，在模块首次被导入时仍然会执行。需要观察当前文件的运行身份时，可以临时添加<code>print(__name__)</code>查看它的值。</p>
+</blockquote>
+<h3 id="time-模块">`time`模块</h3><p>程序经常需要显示当前时间、等待一段时间，或者记录一项操作花了多长时间。<code>time</code>模块就提供了这些功能。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+<th>使用示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>time.time()</code></td>
+<td>获取当前时间戳，单位为秒</td>
+<td><code>time.time()</code></td>
+</tr>
+<tr>
+<td><code>time.localtime()</code></td>
+<td>获取当前本地时间的各个组成部分</td>
+<td><code>time.localtime()</code></td>
+</tr>
+<tr>
+<td><code>time.strftime(格式, 时间)</code></td>
+<td>将时间格式化为字符串</td>
+<td><code>time.strftime(&#39;%Y-%m-%d&#39;, time.localtime())</code></td>
+</tr>
+<tr>
+<td><code>time.sleep(秒数)</code></td>
+<td>暂停当前线程一段时间</td>
+<td><code>time.sleep(1)</code></td>
+</tr>
+<tr>
+<td><code>time.perf_counter()</code></td>
+<td>获取适合计算程序耗时的计时值</td>
+<td><code>time.perf_counter()</code></td>
+</tr>
+</tbody></table>
+<h4 id="获取和显示当前时间">获取和显示当前时间</h4><p><strong>时间戳</strong>可以用一个数值表示某个时间点。<code>time.time()</code>返回从<code>1970年1月1日00:00:00 UTC</code>到当前经过的秒数，结果通常是一个浮点数。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import time
+
+timestamp = time.time()
+local_time = time.localtime(timestamp)
+current_time = time.strftime('%Y-%m-%d %H:%M:%S', local_time)
+
+print(f'当前时间戳：{timestamp}')
+print(f'当前本地时间：{current_time}')</code></pre></div><p>上面的代码先获取时间戳，再用<code>localtime</code>转换为本地时间，最后用<code>strftime</code>生成方便阅读的字符串。运行时会显示电脑当前的本地日期和时间。如果直接获取当前本地时间，也可以使用<code>time.localtime()</code>。</p>
+<p>格式字符串中的常用符号如下。</p>
+<table>
+<thead>
+<tr>
+<th>格式符号</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%Y</code></td>
+<td>四位年份</td>
+<td><code>2026</code></td>
+</tr>
+<tr>
+<td><code>%m</code></td>
+<td>两位月份</td>
+<td><code>12</code></td>
+</tr>
+<tr>
+<td><code>%d</code></td>
+<td>两位日期</td>
+<td><code>08</code></td>
+</tr>
+<tr>
+<td><code>%H</code></td>
+<td>24小时制的小时</td>
+<td><code>09</code></td>
+</tr>
+<tr>
+<td><code>%M</code></td>
+<td>分钟</td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td><code>%S</code></td>
+<td>秒</td>
+<td><code>30</code></td>
+</tr>
+</tbody></table>
+<p>大家要特别留意<code>%m</code>和<code>%M</code>的大小写，前者表示月份，后者表示分钟。</p>
+<h4 id="暂停执行与倒计时">暂停执行与倒计时</h4><p><code>time.sleep</code>可以让程序等待指定的秒数。下面编写一个简单的倒计时程序。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import time
+
+for remaining in range(3, 0, -1):
+    print(remaining)
+    time.sleep(1)
+
+print('开始！')</code></pre></div><p>运行时，程序依次显示下面的内容，每显示一个数字就等待约一秒。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">3
+2
+1
+开始！</code></pre></div><p><code>range(3, 0, -1)</code>依次产生<code>3</code>、<code>2</code>、<code>1</code>。<code>sleep</code>的参数单位是秒，也可以使用小数，例如<code>time.sleep(0.5)</code>表示等待约半秒。实际等待时间会受到系统调度等因素影响。</p>
+<h4 id="计算程序耗时">计算程序耗时</h4><p>如果要计算一段代码的执行时间，可以在它执行前后分别调用<code>time.perf_counter()</code>，再把两次结果相减。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import time
+
+start = time.perf_counter()
+time.sleep(0.5)
+end = time.perf_counter()
+
+print(f'经过的时间：{end - start:.3f}秒')</code></pre></div><p>这里把等待半秒作为被测量的操作。运行后显示的时间通常接近<code>0.500</code>秒，具体数值以实际运行为准。</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>获取当前时间点可以使用<code>time.time()</code>，测量一段操作经过的时间可以使用<code>time.perf_counter()</code>。后者通过两次读数的差值计算耗时，适合包含等待在内的经过时间测量。它的单次读数没有对应的日历日期。</p>
+</blockquote>
+<h3 id="random-模块">`random`模块</h3><p>前面的课程中，我们已经用随机数模拟过掷骰子。除了生成整数，<code>random</code>模块还可以从列表中随机选取元素、抽取多个元素，以及打乱列表顺序。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+<th>使用时要注意的地方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>random.random()</code></td>
+<td>生成<code>0.0</code>到<code>1.0</code>之间的随机浮点数</td>
+<td>包含<code>0.0</code>，不包含<code>1.0</code></td>
+</tr>
+<tr>
+<td><code>random.randint(a, b)</code></td>
+<td>生成从<code>a</code>到<code>b</code>的随机整数</td>
+<td>包含两端，<code>a</code>应小于或等于<code>b</code></td>
+</tr>
+<tr>
+<td><code>random.randrange(start, stop, step)</code></td>
+<td>从指定整数范围中随机选择一个数</td>
+<td>范围与<code>range</code>一致，不包含<code>stop</code>，步长默认为<code>1</code></td>
+</tr>
+<tr>
+<td><code>random.choice(sequence)</code></td>
+<td>从非空序列中随机选择一个元素</td>
+<td>序列可以是列表、元组或字符串等</td>
+</tr>
+<tr>
+<td><code>random.sample(sequence, k)</code></td>
+<td>从序列中不放回地抽取<code>k</code>个元素，返回新列表</td>
+<td><code>k</code>应在<code>0</code>到序列长度之间</td>
+</tr>
+<tr>
+<td><code>random.shuffle(items)</code></td>
+<td>原地打乱列表顺序</td>
+<td>返回值为<code>None</code></td>
+</tr>
+</tbody></table>
+<h4 id="生成随机数">生成随机数</h4><div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random
+
+print(f'随机小数：{random.random():.3f}')
+print(f'骰子点数：{random.randint(1, 6)}')
+print(f'随机偶数：{random.randrange(2, 11, 2)}')</code></pre></div><p>最后一行会从<code>2</code>、<code>4</code>、<code>6</code>、<code>8</code>、<code>10</code>中随机选择一个数。比较<code>randint</code>和<code>randrange</code>时，要特别注意右边界的区别，例如<code>randint(1, 6)</code>和<code>randrange(1, 7)</code>都可以得到<code>1</code>到<code>6</code>。</p>
+<h4 id="随机点名与抽取学生">随机点名与抽取学生</h4><blockquote>
+<p><strong>要求</strong></p>
+<p>给定一个学生名单，先随机选择一名学生回答问题，再从完整名单中随机抽取三名学生组成一个小组。</p>
+</blockquote>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random
+
+students = ['林小明', '林小华', '张小雨', '李小文', '陈小安']
+
+student = random.choice(students)
+group = random.sample(students, 3)
+
+print(f'请{student}回答问题。')
+print('小组成员：', '、'.join(group))</code></pre></div><p><code>choice</code>返回一个元素，<code>sample</code>返回一个新列表。这里的两次抽取彼此独立，回答问题的学生仍然可能被选入小组。由于原名单中的姓名各不相同，一次<code>sample(students, 3)</code>会得到三名不同的学生。</p>
+<blockquote>
+<p><strong>说明</strong></p>
+<p><code>sample</code>按序列中的位置进行不放回抽样。如果原列表中存在相同的姓名，结果仍可能出现相同的姓名值。连续调用三次<code>choice</code>，每一次都会从完整名单中选择，也可能重复选到同一个学生。</p>
+</blockquote>
+<p>如果希望打乱所有学生的顺序，可以使用<code>shuffle</code>。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random
+
+students = ['林小明', '林小华', '张小雨', '李小文', '陈小安']
+random.shuffle(students)
+print('发言顺序：', '、'.join(students))</code></pre></div><p><code>shuffle</code>会直接修改<code>students</code>列表。如果还需要保留原名单的顺序，可以先使用<code>students.copy()</code>得到一个新列表，再打乱这个新列表。</p>
+<h4 id="组合使用-time-和-random">组合使用`time`和`random`</h4><p>一个程序可以同时导入多个模块。例如，下面的程序先倒计时，再随机选出一名学生。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import random
+import time
+
+students = ['林小明', '林小华', '张小雨', '李小文', '陈小安']
+
+for remaining in range(3, 0, -1):
+    print(f'还有{remaining}秒揭晓……')
+    time.sleep(1)
+
+student = random.choice(students)
+print(f'本次选中的是{student}！')</code></pre></div><p>大家可以看到，<code>time</code>负责控制等待，<code>random</code>负责随机选择。根据任务选择合适的模块，再将它们提供的功能组合起来，就是使用标准库解决问题的基本思路。</p>
+<h3 id="turtle-模块">`turtle`模块</h3><p><code>turtle</code>通常被称为<strong>海龟绘图模块</strong>。我们可以把屏幕上的海龟想象成一支能够移动的画笔，通过控制它前进、转向、抬笔和落笔来画出图形。</p>
+<p><code>turtle</code>既提供模块级函数，也提供面向对象的接口。结合前面学习的知识，本节通过<code>turtle.Screen()</code>获取绘图窗口，通过<code>turtle.Turtle()</code>创建画笔对象，再调用对象的方法完成绘制。</p>
+<blockquote>
+<p><strong>提示</strong></p>
+<p>请把绘图代码保存为普通<code>.py</code>文件，在带图形桌面的本机 Python 环境中运行，例如使用 IDLE 或 VS Code。<code>turtle</code>依赖<code>tkinter</code>和 Tk 组件，如果提示缺少<code>_tkinter</code>，需要为当前 Python 环境补充相应的 Tk 支持。文件可以命名为<code>draw_square.py</code>或<code>olympic_rings.py</code>。</p>
+</blockquote>
+<h4 id="绘制第一个图形">绘制第一个图形</h4><p>先来画一个边长为<code>120</code>的正方形。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import turtle
+
+screen = turtle.Screen()
+screen.title('绘制正方形')
+screen.setup(width=600, height=400)
+
+pen = turtle.Turtle()
+pen.pensize(3)
+pen.pencolor('blue')
+pen.speed(3)
+
+for _ in range(4):
+    pen.forward(120)
+    pen.left(90)
+
+pen.hideturtle()
+turtle.done()</code></pre></div><p>运行后会打开一个绘图窗口，画笔每次前进<code>120</code>个单位，再向左转<code>90</code>度，重复四次就画出了一个正方形。</p>
+<p><code>screen</code>保存窗口对象，<code>pen</code>保存画笔对象。例如，<code>pen.pencolor(&#39;blue&#39;)</code>用于设置当前画笔的颜色，<code>pen.forward(120)</code>用于控制它前进。这些都是前面学习过的“对象调用方法”的具体应用。</p>
+<p><code>turtle.done()</code>放在脚本末尾，启动窗口的事件循环，让我们可以继续查看图形，关闭窗口后程序结束。</p>
+<h4 id="绘制圆形">绘制圆形</h4><p>接下来让画笔从当前位置绘制一个半径为<code>70</code>的圆。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import turtle
+
+screen = turtle.Screen()
+screen.title('绘制圆形')
+screen.setup(width=600, height=400)
+
+pen = turtle.Turtle()
+pen.pencolor('red')
+pen.pensize(3)
+pen.speed(3)
+pen.circle(70)
+
+pen.hideturtle()
+turtle.done()</code></pre></div><p><code>pen.circle(70)</code>调用画笔对象的<code>circle</code>方法，绘制半径为<code>70</code>的圆。默认情况下画笔朝右，正半径圆的圆心在画笔当前位置的上方，因此圆会画在起点上方。稍后我们会结合画布坐标，练习把圆画在指定的位置。</p>
+<h4 id="常用绘图操作">常用绘图操作</h4><table>
+<thead>
+<tr>
+<th>对象或操作</th>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>窗口</td>
+<td><code>screen.title(&#39;标题&#39;)</code></td>
+<td>设置窗口标题</td>
+</tr>
+<tr>
+<td>窗口</td>
+<td><code>screen.setup(width=760, height=480)</code></td>
+<td>设置窗口宽度和高度</td>
+</tr>
+<tr>
+<td>窗口</td>
+<td><code>screen.bgcolor(&#39;white&#39;)</code></td>
+<td>设置背景颜色</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.forward(100)</code></td>
+<td>沿当前方向前进<code>100</code>个单位</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.backward(100)</code></td>
+<td>沿当前方向后退<code>100</code>个单位</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.left(90)</code>、<code>pen.right(90)</code></td>
+<td>向左、向右转指定角度</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.penup()</code>、<code>pen.pendown()</code></td>
+<td>抬笔、落笔</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.goto(x, y)</code></td>
+<td>移动到指定坐标，保持当前朝向</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.setheading(0)</code></td>
+<td>在默认模式中把朝向设置为水平向右</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.pencolor(&#39;blue&#39;)</code></td>
+<td>设置线条颜色</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.pensize(6)</code></td>
+<td>设置线条宽度</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.speed(3)</code></td>
+<td>设置绘制速度，<code>1</code>到<code>10</code>逐渐加快，<code>0</code>关闭移动和转向动画</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.circle(70)</code></td>
+<td>绘制半径为<code>70</code>的圆</td>
+</tr>
+<tr>
+<td>画笔</td>
+<td><code>pen.hideturtle()</code></td>
+<td>隐藏画笔图标</td>
+</tr>
+</tbody></table>
+<h4 id="理解坐标和画笔状态">理解坐标和画笔状态</h4><p>默认情况下，画布中央是原点<code>(0, 0)</code>，水平方向向右为<code>x</code>轴正方向，竖直方向向上为<code>y</code>轴正方向。</p>
+<table>
+<thead>
+<tr>
+<th>坐标</th>
+<th>相对画布中心的位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(100, 0)</code></td>
+<td>右侧<code>100</code>个单位</td>
+</tr>
+<tr>
+<td><code>(-100, 0)</code></td>
+<td>左侧<code>100</code>个单位</td>
+</tr>
+<tr>
+<td><code>(0, 80)</code></td>
+<td>上方<code>80</code>个单位</td>
+</tr>
+<tr>
+<td><code>(0, -80)</code></td>
+<td>下方<code>80</code>个单位</td>
+</tr>
+</tbody></table>
+<p>画笔处于落笔状态时，<code>goto</code>会在移动途中画线。如果只想把画笔移到另一个位置，可以先抬笔，移动后再落笔。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import turtle
+
+screen = turtle.Screen()
+screen.title('在指定位置画圆')
+
+pen = turtle.Turtle()
+pen.pencolor('blue')
+pen.pensize(3)
+
+pen.penup()
+pen.goto(0, -70)
+pen.setheading(0)
+pen.pendown()
+pen.circle(70)
+
+pen.hideturtle()
+turtle.done()</code></pre></div><p>在默认绘图模式中，<code>setheading(0)</code>让画笔朝右。此时使用正半径画圆，圆心在起点的正上方，距离等于半径。因此，从<code>(0, -70)</code>开始画半径为<code>70</code>的圆，圆心就在<code>(0, 0)</code>。</p>
+<h3 id="案例-绘制奥运五环">案例：绘制奥运五环</h3><p>光说不练假把式。下面我们把模块、函数和对象方法结合起来，绘制一幅大家熟悉的奥运五环图案。</p>
+<h4 id="任务描述">任务描述</h4><blockquote>
+<p><strong>要求</strong></p>
+<p>使用<code>turtle</code>绘制五个半径相同的空心圆环。上排从左到右依次为蓝、黑、红三个圆环，下排从左到右依次为黄、绿两个圆环。下排圆环位于上排相邻圆环之间，与上排圆环相交。背景设置为白色，移动画笔时避免画出多余的连接线，绘制完成后保留窗口。</p>
+</blockquote>
+<h4 id="思路分析">思路分析</h4><p>五个圆环的画法相同，变化的是<strong>位置和颜色</strong>。我们可以定义一个<code>draw_ring</code>函数，把圆心坐标、颜色和半径作为参数，在函数内部完成抬笔、定位、设置朝向、落笔和画圆等操作。</p>
+<p>这里使用下面这组圆心坐标，五个圆环的半径都取<code>70</code>。</p>
+<table>
+<thead>
+<tr>
+<th>圆环</th>
+<th>圆心横坐标<code>x</code></th>
+<th>圆心纵坐标<code>y</code></th>
+<th>颜色参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左上圆环</td>
+<td><code>-160</code></td>
+<td><code>60</code></td>
+<td><code>&#39;blue&#39;</code></td>
+</tr>
+<tr>
+<td>中上圆环</td>
+<td><code>0</code></td>
+<td><code>60</code></td>
+<td><code>&#39;black&#39;</code></td>
+</tr>
+<tr>
+<td>右上圆环</td>
+<td><code>160</code></td>
+<td><code>60</code></td>
+<td><code>&#39;red&#39;</code></td>
+</tr>
+<tr>
+<td>左下圆环</td>
+<td><code>-80</code></td>
+<td><code>-20</code></td>
+<td><code>&#39;yellow&#39;</code></td>
+</tr>
+<tr>
+<td>右下圆环</td>
+<td><code>80</code></td>
+<td><code>-20</code></td>
+<td><code>&#39;green&#39;</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>说明</strong></p>
+<p>本例通过完整圆环的重叠表现五环的位置和颜色关系。交点处后绘制的线条会覆盖先绘制的线条，练习重点是坐标定位、画笔状态和函数复用。</p>
+</blockquote>
+<h4 id="分步实现">分步实现</h4><h5 id="第-1-步-创建窗口和画笔">第 1 步：创建窗口和画笔</h5><p>导入<code>turtle</code>模块，设置窗口大小、背景色以及线条宽度。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import turtle
+
+screen = turtle.Screen()
+screen.title('奥运五环')
+screen.setup(width=760, height=480)
+screen.bgcolor('white')
+
+pen = turtle.Turtle()
+pen.pensize(6)
+pen.speed(6)</code></pre></div><h5 id="第-2-步-封装画圆函数">第 2 步：封装画圆函数</h5><p>函数接收画笔对象、圆心坐标、颜色和半径。由于画笔朝右时正半径圆的圆心在起点上方，要将画笔移到圆心下方<code>radius</code>个单位的位置。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">def draw_ring(pen, x, y, color, radius=70):
+    """在指定圆心位置绘制一个圆环"""
+    pen.penup()
+    pen.goto(x, y - radius)
+    pen.setheading(0)
+    pen.pencolor(color)
+    pen.pendown()
+    pen.circle(radius)</code></pre></div><p><code>x</code>和<code>y</code>表示圆心坐标，<code>radius</code>表示半径。<code>radius=70</code>使用了函数参数的默认值，调用时省略半径，就会画出半径为<code>70</code>的圆。</p>
+<p>把<code>pen</code>作为参数传入后，函数可以通过这个参数操作同一支画笔。每次定位前先抬笔，定位后再落笔，就能避免不同圆环之间出现连接线。</p>
+<h5 id="第-3-步-绘制五个圆环">第 3 步：绘制五个圆环</h5><p>连续调用五次函数，分别传入不同的位置和颜色。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">draw_ring(pen, -160, 60, 'blue')
+draw_ring(pen, 0, 60, 'black')
+draw_ring(pen, 160, 60, 'red')
+draw_ring(pen, -80, -20, 'yellow')
+draw_ring(pen, 80, -20, 'green')
+
+pen.hideturtle()
+turtle.done()</code></pre></div><h4 id="完整代码">完整代码</h4><p>将下面的代码保存为<code>olympic_rings.py</code>，直接运行。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import turtle
+
+
+def draw_ring(pen, x, y, color, radius=70):
+    """在指定圆心位置绘制一个圆环"""
+    pen.penup()
+    pen.goto(x, y - radius)
+    pen.setheading(0)
+    pen.pencolor(color)
+    pen.pendown()
+    pen.circle(radius)
+
+
+def main():
+    screen = turtle.Screen()
+    screen.title('奥运五环')
+    screen.setup(width=760, height=480)
+    screen.bgcolor('white')
+
+    pen = turtle.Turtle()
+    pen.pensize(6)
+    pen.speed(6)
+
+    draw_ring(pen, -160, 60, 'blue')
+    draw_ring(pen, 0, 60, 'black')
+    draw_ring(pen, 160, 60, 'red')
+    draw_ring(pen, -80, -20, 'yellow')
+    draw_ring(pen, 80, -20, 'green')
+
+    pen.hideturtle()
+    turtle.done()
+
+
+if __name__ == '__main__':
+    main()</code></pre></div><p>运行后，窗口中会依次出现蓝、黑、红、黄、绿五个圆环，形成上三下二的布局。</p>
+<p>大家可以按照下面的顺序阅读这段程序。</p>
+<ol>
+<li><code>import turtle</code>导入绘图模块。</li>
+<li><code>draw_ring</code>封装重复使用的画圆操作。</li>
+<li><code>main</code>创建窗口和画笔，再安排五个圆环的位置与颜色。</li>
+<li><code>if __name__ == &#39;__main__&#39;:</code>在直接运行文件时调用<code>main</code>。</li>
+<li><code>turtle.done()</code>让窗口继续处理事件，供我们查看绘图结果。</li>
+</ol>
+<h4 id="使用列表和循环组织绘图数据">使用列表和循环组织绘图数据</h4><p>如果需要绘制更多图形，反复写函数调用也会变得繁琐。大家可以把上面五次调用替换为下面的代码，将位置和颜色保存在列表中，再通过循环完成绘制。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">rings = [
+    (-160, 60, 'blue'),
+    (0, 60, 'black'),
+    (160, 60, 'red'),
+    (-80, -20, 'yellow'),
+    (80, -20, 'green'),
+]
+
+for x, y, color in rings:
+    draw_ring(pen, x, y, color)</code></pre></div><p>列表中的每个元组保存一个圆环的横坐标、纵坐标和颜色。循环时通过解包把三个值分别交给<code>x</code>、<code>y</code>和<code>color</code>，再传给<code>draw_ring</code>。这样，调整图形布局时，只需要修改列表中的数据。</p>
+<h4 id="课后练习">课后练习</h4><ol>
+<li>编写<code>student_tools.py</code>模块，定义一个接收成绩列表并返回最高分的函数，再在另一个文件中导入使用。自行约定空列表的处理方式，并在测试时验证。</li>
+<li>修改倒计时程序，让用户输入一个正整数作为倒计时秒数，结束时显示“时间到！”。</li>
+<li>使用<code>random.sample</code>从六名姓名各不相同的学生中抽取两名学生，再用<code>time.strftime</code>显示抽取时的本地时间。</li>
+<li>在保留原名单顺序的前提下，生成一份随机打乱的发言名单。</li>
+<li>修改五环的线条宽度和绘制速度，观察<code>speed(1)</code>、<code>speed(10)</code>和<code>speed(0)</code>的效果。</li>
+<li>尝试把五环整体向下移动<code>40</code>个单位。思考应该调整圆心的哪个坐标，以及各圆环之间的相对位置会发生什么变化。</li>
+<li>将圆环半径改为<code>90</code>，同时调整圆心坐标，使图案保持上三下二的布局，并完整显示在窗口中。</li>
+</ol>
+<h3 id="安装和使用第三方库">安装和使用第三方库</h3><p>Python 标准库随着 Python 一起提供；第三方库由其他开发者编写，通常需要先安装，再导入使用。Python 自带的包安装工具叫作<code>pip</code>。下面用轻量的第三方库<code>pyfiglet</code>为文字生成终端字符图案，体验从安装到导入的完整过程。</p>
+<h4 id="在终端中安装">在终端中安装</h4><p>打开系统终端、命令提示符或 VS Code 的终端，输入下面的命令，再按回车。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">python -m pip install pyfiglet</code></pre></div><p>这里的<code>python -m pip</code>表示使用当前<code>python</code>命令对应的解释器启动<code>pip</code>，<code>install</code>表示安装，最后的<code>pyfiglet</code>是要安装的<strong>包名</strong>。在某些 Windows 电脑上，如果<code>python</code>命令不可用，可以使用 Python 启动器：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">py -m pip install pyfiglet</code></pre></div><p>在使用<code>python3</code>命令的环境中，也可以运行：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">python3 -m pip install pyfiglet</code></pre></div><blockquote>
+<p><strong>提示</strong></p>
+<p>安装命令要输入到系统终端中，而不是输入到 Python 的<code>&gt;&gt;&gt;</code>交互提示符中。要让程序使用新安装的库，安装命令中的<code>python</code>、<code>py</code>或<code>python3</code>应对应运行程序所用的 Python 解释器。在编辑器中如果出现<code>ModuleNotFoundError</code>，可以先检查安装库和运行程序是否使用了同一个 Python 环境。</p>
+</blockquote>
+<p>安装完成后，可以在终端中输入下面的命令查看是否已经安装：</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">text</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-text">python -m pip show pyfiglet</code></pre></div><h4 id="导入第三方库并生成字符图案">导入第三方库并生成字符图案</h4><p>安装包的名字与代码中的导入名不一定相同。本例安装时使用<code>pyfiglet</code>，导入时也写作<code>pyfiglet</code>。把下面的代码保存为普通的 Python 文件并运行。</p>
+<div class="code-wrap"><div class="code-head"><span class="code-lang">python</span><button class="copy-code" type="button" aria-label="复制代码">复制</button></div><pre><code class="language-python">import pyfiglet
+
+art = pyfiglet.figlet_format('Python')
+print(art)</code></pre></div><p>运行后，终端会把<code>Python</code>转换成由字符组成的大型图案。<code>figlet_format</code>接收要显示的文字，并返回格式化后的字符串，因此可以把结果保存到<code>art</code>变量，再交给<code>print</code>输出。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>写法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装第三方包</td>
+<td><code>python -m pip install pyfiglet</code></td>
+<td>把包安装到对应 Python 环境</td>
+</tr>
+<tr>
+<td>导入库</td>
+<td><code>import pyfiglet</code></td>
+<td>在程序中使用库提供的功能</td>
+</tr>
+<tr>
+<td>调用函数</td>
+<td><code>pyfiglet.figlet_format(&#39;Python&#39;)</code></td>
+<td>生成字符图案并返回字符串</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>说明</strong></p>
+<p><code>pip</code>是 Python 常用的包安装工具。安装包通常需要联网，具体完成时间取决于网络环境。给代码文件命名时不要使用<code>pyfiglet.py</code>，以免与刚安装的模块重名。</p>
+</blockquote>
+<h3 id="知识点总结">知识点总结</h3><h4 id="一-模块的作用与来源">一、模块的作用与来源</h4><ul>
+<li>模块用于组织相关的变量、函数和类，便于维护代码和复用功能。普通<code>.py</code>文件可以作为自定义模块使用。</li>
+<li>常见模块来源有标准库、第三方模块和自定义模块。本节的<code>time</code>、<code>random</code>和<code>turtle</code>都属于标准库，<code>pyfiglet</code>是需要另外安装的第三方库。</li>
+<li>使用模块前先导入，再访问它提供的成员。第三方包通常使用<code>python -m pip install 包名</code>安装，再在程序中导入相应模块。</li>
+<li><code>pyfiglet</code>的安装包名和导入名都是<code>pyfiglet</code>。例如，<code>pyfiglet.figlet_format(&#39;Python&#39;)</code>会返回可以打印的字符图案字符串。</li>
+<li>安装命令和运行程序应使用同一个 Python 解释器。安装完成后，可以使用<code>python -m pip show pyfiglet</code>检查包是否已安装。</li>
+</ul>
+<h4 id="二-导入方式与命名规则">二、导入方式与命名规则</h4><ul>
+<li><code>import 模块名</code>导入整个模块，使用<code>模块名.成员名</code>访问函数、类或变量，例如<code>random.randint(1, 6)</code>。</li>
+<li><code>from 模块名 import 成员名</code>导入指定成员，之后直接通过成员名使用，例如<code>from random import choice</code>。</li>
+<li><code>as</code>可以设置别名，之后通过别名访问对应的模块或成员。</li>
+<li>自定义模块名通常使用小写英文单词，多个单词之间用下划线连接，例如<code>student_tools.py</code>。导入时省略<code>.py</code>后缀。</li>
+<li>文件名应避开已有模块名，导入的名字也要避免被后续变量或函数覆盖。</li>
+</ul>
+<h4 id="三-自定义模块与程序入口">三、自定义模块与程序入口</h4><ul>
+<li>同一文件夹中的 Python 文件可以通过模块名相互导入，公共功能可以集中放在模块中。</li>
+<li>导入模块会执行模块顶层的语句，同一次运行中再次导入同一个模块通常会复用已加载的模块。</li>
+<li>文件被直接运行时，<code>__name__</code>为<code>&#39;__main__&#39;</code>，被导入时通常为模块名。每个模块分别拥有自己的<code>__name__</code>。</li>
+<li><code>def main():</code>定义函数，<code>main()</code>调用函数。<code>main</code>是约定使用的普通函数名，需要明确调用才会执行函数体。</li>
+<li>把主要任务组织在<code>main</code>中，再在<code>if __name__ == &#39;__main__&#39;:</code>的缩进代码块中调用<code>main()</code>，可以控制程序只在文件被直接运行时自动启动。</li>
+<li>入口判断之外的顶层语句在模块首次被导入时仍会执行，导入时需要跳过的测试和启动操作应放在入口判断内部。</li>
+<li>本节的<code>student_tools</code>负责提供成绩计算功能，<code>main.py</code>负责导入功能并组织运行过程。</li>
+</ul>
+<h4 id="四-time-模块的使用">四、`time`模块的使用</h4><ul>
+<li><code>time.time()</code>获取当前时间戳，单位是秒。<code>time.localtime(时间戳)</code>可以转换为本地时间，省略参数时使用当前时间。</li>
+<li><code>time.strftime</code>把时间格式化为字符串。常用格式为<code>&#39;%Y-%m-%d %H:%M:%S&#39;</code>，其中<code>%m</code>是月份，<code>%M</code>是分钟。</li>
+<li><code>time.sleep(秒数)</code>暂停当前线程，可以接收小数秒，实际等待时长受系统调度影响。</li>
+<li><code>time.perf_counter()</code>适合测量经过时间，使用结束读数减去开始读数得到耗时，结果中包含等待时间。</li>
+</ul>
+<h4 id="五-random-模块的使用">五、`random`模块的使用</h4><ul>
+<li><code>random.random()</code>生成大于或等于<code>0.0</code>且小于<code>1.0</code>的浮点数。</li>
+<li><code>randint(a, b)</code>包含两端，<code>randrange</code>按照<code>range</code>的规则选择整数，右边界不包含在范围内。</li>
+<li><code>choice</code>从非空序列中选择一个元素，多次独立调用可能选中同一个元素。</li>
+<li><code>sample</code>返回不放回抽样得到的新列表，抽取数量应在<code>0</code>到原序列长度之间。原序列中的重复值仍可能同时出现在结果中。</li>
+<li><code>shuffle</code>原地修改列表顺序，返回<code>None</code>。保留原顺序时，可以先复制列表，再打乱副本。</li>
+</ul>
+<h4 id="六-turtle-绘图与五环案例">六、`turtle`绘图与五环案例</h4><ul>
+<li><code>turtle.Screen()</code>获取绘图窗口，<code>turtle.Turtle()</code>创建画笔对象，通过对象方法设置颜色、线宽、位置和朝向。</li>
+<li>默认画布中央是<code>(0, 0)</code>，向右为<code>x</code>轴正方向，向上为<code>y</code>轴正方向。</li>
+<li><code>penup()</code>抬笔，<code>goto(x, y)</code>移动，<code>pendown()</code>落笔。定位前先抬笔，可以避免画出多余的连接线。</li>
+<li>默认模式下使用<code>setheading(0)</code>让画笔朝右，再从<code>(x, y - radius)</code>绘制正半径圆，可以让圆心落在<code>(x, y)</code>。</li>
+<li>五环上排依次为蓝、黑、红，下排依次为黄、绿。位置、颜色和半径通过函数参数传入，相同的绘制逻辑可以重复使用。</li>
+<li>绘制结束后可以用<code>hideturtle()</code>隐藏画笔图标，再通过<code>turtle.done()</code>保持窗口的事件循环。</li>
+</ul>
+<h4 id="七-复习时的易错点">七、复习时的易错点</h4><ul>
+<li>导入时使用模块名，例如<code>import student_tools</code>。写成<code>import student_tools.py</code>会把点号解释为模块层级关系，无法按本节的单文件模块方式导入。</li>
+<li>使用<code>import random</code>后，要通过<code>random.randint</code>访问函数。直接使用<code>randint</code>需要事先导入该名字。</li>
+<li><code>strftime</code>接收时间元组或<code>struct_time</code>，处理时间戳时，可以先调用<code>localtime</code>完成转换。</li>
+<li><code>randrange(1, 6)</code>的结果只可能是<code>1</code>到<code>5</code>。模拟六面骰子可以使用<code>randint(1, 6)</code>或<code>randrange(1, 7)</code>。</li>
+<li><code>choice</code>要求序列非空，<code>sample</code>的抽取数量超过序列长度会引发<code>ValueError</code>。</li>
+<li><code>students = random.shuffle(students)</code>会把<code>students</code>赋值为<code>None</code>。正确写法是先调用<code>random.shuffle(students)</code>，再读取列表。</li>
+<li><code>circle</code>从画笔当前位置开始绘制，圆心位置还与半径和画笔朝向有关。五环案例通过统一朝向和计算起点来控制圆心。</li>
+<li><code>speed(0)</code>会关闭移动和转向动画，仍然会绘制图形。<code>hideturtle()</code>隐藏画笔图标后，画笔仍能继续绘图。</li>
+<li><code>turtle</code>需要 Tk 和图形桌面支持。普通绘图脚本末尾的<code>turtle.done()</code>用于启动事件循环，绘图完成后可关闭窗口结束程序。</li>
+</ul>
+</div></article></div><aside class="lesson-toc" aria-label="本页目录"><div class="lesson-toc-inner"><div class="toc-title">本页目录</div><ul><li class="toc-level-2"><a href="#模块与常用标准库">模块与常用标准库</a></li><li class="toc-level-3"><a href="#认识模块">认识模块</a></li><li class="toc-level-3"><a href="#导入模块">导入模块</a></li><li class="toc-level-3"><a href="#编写和使用自定义模块">编写和使用自定义模块</a></li><li class="toc-level-3"><a href="#理解程序入口-if-__name__----__main__">理解程序入口`if __name__ == '__main__'`</a></li><li class="toc-level-3"><a href="#time-模块">`time`模块</a></li><li class="toc-level-3"><a href="#random-模块">`random`模块</a></li><li class="toc-level-3"><a href="#turtle-模块">`turtle`模块</a></li><li class="toc-level-3"><a href="#案例-绘制奥运五环">案例：绘制奥运五环</a></li><li class="toc-level-3"><a href="#安装和使用第三方库">安装和使用第三方库</a></li><li class="toc-level-3"><a href="#知识点总结">知识点总结</a></li></ul><a class="to-top" href="#top">回到顶部</a></div><button class="panel-toggle" type="button" data-panel-toggle="lessonToc" aria-expanded="true" aria-label="折叠本页目录" title="折叠本页目录"><svg class="ico-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5 15 12l-5.5 5.5"/><path d="M5 6.5 10.5 12 5 17.5"/></svg><svg class="ico-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button><button class="panel-rail-icon" type="button" data-panel-rail="lessonToc" aria-label="展开本页目录" title="展开本页目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/><path d="M19 6.5 13.5 12 19 17.5"/></svg></button></aside></main><footer>by天才程序员</footer><script src="/script.js"></script></body></html>
